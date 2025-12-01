@@ -1,49 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Training 'Hello World' Application
+Most tutorials on training a Neural network using PyTorch, use an application that learns to classify handwritten digits based on the MNIST training set [described here](https://www.kaggle.com/competitions/digit-recognizer/overview).
+
+## Note
+
+***These instructions have been written for a macOS machine. You can find instructions to set up a WIndows machine using your preferred AI.***
 
 ## Getting Started
+The project is designed to be run within the Jupyter IDE. To install and use this, follow the following instructions:
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Create the Python environment
+You should always run Python projects in their own environment to avoid clashing and incompatible dependencies.
+```
+python3 -m venv ai3_tutorial
+cd ai3_tutorial
+source bin/activate
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Install dependencies
+Note that the versions of some PyTorch libraries are incompatible with each other (and some with Apple silicon).
+```
+python -m pip install torch==2.9.1 torchvision==0.24.1 matplotlib
+```
+And install the library required for Jupyter to use your Python environment
+```
+pip install ipykernel
+python -m ipykernel install --user --name=my_pytorch_env --display-name=\"PyTorch Venv (2.9.1)\"
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Install and start Jupyter
+I assume you have homebrew installed.
+```
+brew install jupyter
+```
+You can now run the notebook with:
+```
+jupyter-lab
+```
+Note that this supersedes `jupyter notebook`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a new notebook and select the new kernel envrionment we created earlier - PyTorch Venv (2.9.1).
 
-## Learn More
+## How it works
+Within Jupyter, you can run all the cells at once or one at a time. The steps the process goes through are:
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Test Data
-
-For test purposes, the following number ranges are never allocated to the public and so can be used for test purposes:
-
-(02|3|7|8) 5550 xxxx
-(02|3|7|8) 7010 xxxx
-
-0491 57x xxx
-
-1800 975 xxx
-
-1900 654 321
+1. Obtain and set up the data for training against
+2. Build a computation (feed forward) graph
+3. Set up otimiser
+4. Set up evaluation criterion / loss function
+5. Set up network training
+6. Set up evaluation of the network
+7. Run the training and evaluation
+8. Try to predict classifications of images
