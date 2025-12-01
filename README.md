@@ -38,7 +38,7 @@ jupyter-lab
 ```
 Note that this supersedes `jupyter notebook`
 
-Create a new notebook and select the new kernel envrionment we created earlier - PyTorch Venv (2.9.1).
+Open the `ai_training_using_minst_images` file. Then select the new kernel envrionment we created earlier - PyTorch Venv (2.9.1) from the dropdown in the top right corner.
 
 ## How it works
 Within Jupyter, you can run all the cells at once or one at a time. The steps the process goes through are:
